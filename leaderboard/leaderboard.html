@@ -56,7 +56,7 @@
     animation: twinkle 4s ease-in-out infinite alternate;
   }
   @keyframes twinkle { from { opacity: .35; } to { opacity: .85; } }
-  .panel > * { position: relative; }
+  .panel > *, .scroll > * { position: relative; }
 
   h1 {
     margin: 0; text-align: center; font-family: 'Luckiest Guy', cursive; font-weight: 400;
@@ -95,12 +95,51 @@
   .row.me .name::after { content: '  ← you'; color: rgb(var(--c)); font-size: 12px; }
   .empty, .loading { color: var(--dim); font-size: 13px; font-weight: 700; text-align: center; padding: 6px 0 10px; margin: 0; }
   .note { color: var(--dim); font-size: 11px; font-weight: 700; text-align: center; margin: 2px 0 4px; }
+
+  /* ---------- Monster Smash: painted stone, matching the game ---------- */
+  @font-face { font-family: 'Berlin Sans FB Demi'; src: url(../optimized/ui/berlin.woff) format('woff'); font-display: swap; }
+  body.game-monster { height: 100vh; height: 100dvh; padding: 0; font-family: 'Quicksand', 'Nunito', system-ui, sans-serif; font-weight: 700; color: #f1eeff; }
+  body.game-monster.alone { background: #0a0530 url(../optimized/menu/scene-wide.webp) center/cover no-repeat; box-shadow: inset 0 0 0 100vmax rgba(9,4,40,.62); padding: 10px 0; }
+  .game-monster .panel { display: flex; flex-direction: column; align-items: center; max-height: 100%; min-height: min(430px, 100%); width: min(100%, 430px); max-width: none; padding: 0 0 34px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; isolation: isolate; }
+  .game-monster .panel::before { display: none; }
+  .game-monster .icon { flex: none; margin: 0 0 -20px; line-height: 0; filter: drop-shadow(0 0 12px rgba(122,66,255,.75)); }
+  .game-monster .icon img { width: 86px; height: 86px; }
+  .game-monster h1 { flex: none; z-index: 2; width: min(76%, 312px); line-height: 0; margin: 0 0 -34px; font: 400 30px/1.1 'Berlin Sans FB Demi', 'Quicksand', sans-serif; color: #b4ff2e; text-shadow: 0 3px 0 #173302; }
+  .game-monster h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 4px rgba(122,66,255,.7)) drop-shadow(0 5px 5px rgba(2,0,20,.6)); }
+  .game-monster .scroll { flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box; padding: 44px 36px 14px; -webkit-mask: linear-gradient(transparent 22px, #000 44px, #000 calc(100% - 18px), transparent); mask: linear-gradient(transparent 22px, #000 44px, #000 calc(100% - 18px), transparent); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline: 0;
+    border: 0 solid transparent; background: none; }
+  .game-monster .scroll::-webkit-scrollbar { display: none; }
+  /* The slab stays put behind the list; its corners keep their shape at any height. */
+  .game-monster .panel::after { content: ''; position: absolute; z-index: -1; left: 6px; right: 6px; top: 158px; bottom: 6px; border-style: solid; border-width: 0; border-image: url(../optimized/ui/slab-card.webp) 130 110 130 110 fill / 66px 56px 66px 56px stretch; background: linear-gradient(#4a4a4f,#4a4a4f) center/calc(100% - 36px) calc(100% - 36px) no-repeat; filter: drop-shadow(0 10px 14px rgba(2,0,20,.6)); }
+  .game-monster .reset { margin: 0 0 12px; font: 700 13px/1.3 'Quicksand', sans-serif; color: #dcd7ee; text-shadow: 0 -1px 1px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.45); }
+  .game-monster .reset b { color: #b4ff2e; }
+  .game-monster .section { margin: 0; padding: 12px 0 10px; border-radius: 0; background: none; box-shadow: inset 0 1.2px 0 rgba(255,255,255,.1); border-top: 1.5px solid rgba(6,6,12,.55); }
+  .game-monster .s-week { padding-top: 0; border-top: 0; box-shadow: none; }
+  .game-monster h2 { margin: 0 0 8px; font: 400 20px/1.1 'Berlin Sans FB Demi', 'Quicksand', sans-serif; letter-spacing: 0; background: none; filter: none; -webkit-text-fill-color: currentColor; color: #62e4ff; text-shadow: 0 -1px 0 rgba(0,0,0,.8), 0 2px 0 #14141c, 0 3px 6px rgba(0,0,0,.5); }
+  .game-monster .s-last h2 { color: #c9a0ff; }
+  .game-monster .s-month h2 { color: #ff8ad8; }
+  .game-monster .row { position: relative; gap: 9px; min-height: 46px; margin-bottom: 7px; padding: 5px 13px 5px 8px; border-radius: 12px; font-size: 15px; font-weight: 700; background: linear-gradient(180deg, #15151d, #24242d); box-shadow: inset 0 3px 7px rgba(0,0,0,.75), 0 1.2px 0 rgba(255,255,255,.14); }
+  .game-monster .rank { width: 34px; height: 34px; line-height: 34px; font: 400 18px/34px 'Berlin Sans FB Demi', 'Quicksand', sans-serif; color: #c9c4de; }
+  .game-monster .rank img { display: block; width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+  .game-monster .name { line-height: 1.15; white-space: normal; overflow: visible; text-wrap: balance; }
+  .game-monster .name small { display: block; font-size: 11.5px; color: #b3add0; }
+  .game-monster .score { font: 400 18px/1 'Berlin Sans FB Demi', 'Quicksand', sans-serif; color: #b4ff2e; text-shadow: 0 2px 0 #173302; }
+  .game-monster .row.me { outline: 0; box-shadow: inset 0 0 0 2px rgba(180,255,46,.85), inset 0 3px 7px rgba(0,0,0,.75), 0 0 12px rgba(150,255,40,.4); }
+  .game-monster .row.me .name::after { content: none; }
+  .game-monster .row.me::after { content: 'YOU'; position: absolute; right: 12px; top: -7px; padding: 1px 8px 2px; border-radius: 8px; font: 400 11px/1.25 'Berlin Sans FB Demi', 'Quicksand', sans-serif; color: #15300a; background: linear-gradient(180deg, #ccff63, #86e01c); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+  .game-monster .empty, .game-monster .loading { padding: 4px 0 8px; font-size: 14px; color: #cbc6e0; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+  .game-monster.failed .s-last, .game-monster.failed .s-month, .game-monster.failed .reset, .game-monster.failed .s-week h2 { display: none; }
+  .game-monster.failed .empty { padding-top: 22px; font-size: 15px; line-height: 1.45; }
+  .game-monster.failed .panel { min-height: 0; }
+  @media (max-width: 380px) { .game-monster .scroll { padding-left: 29px; padding-right: 29px; } .game-monster .row { font-size: 14px; } }
+  @media (max-height: 560px) { .game-monster .icon { display: none; } .game-monster h1 { width: min(62%, 240px); } .game-monster .panel { min-height: min(300px, 100%); } .game-monster .panel::after { top: 74px; } }
 </style>
 </head>
 <body>
 <div class="panel">
   <span class="icon" id="icon">🏆</span>
   <h1 id="title">Leaderboard</h1>
+  <div class="scroll">
   <div class="reset" id="reset">&nbsp;</div>
 
   <div class="section s-week">
@@ -114,6 +153,7 @@
   <div class="section s-month">
     <h2>Monthly Winners</h2>
     <div id="monthly"><p class="loading">Loading…</p></div>
+  </div>
   </div>
 </div>
 
@@ -141,11 +181,25 @@
   } else {
     iconEl.textContent = GAMES[game].icon;
   }
+  const stone = game === 'monster'; // painted stone look, matching the game
+  if (stone) {
+    const art = new Image();
+    art.alt = GAMES[game].title;
+    art.onload = () => document.getElementById('title').replaceChildren(art);
+    art.src = '../optimized/ui/word-smashers.webp';
+    const font = document.createElement('link');
+    font.rel = 'stylesheet';
+    font.href = 'https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap';
+    document.head.append(font);
+    if (window.top === window) document.body.classList.add('alone');
+    document.querySelector('.scroll').tabIndex = 0; // lets the keyboard scroll the list
+  }
   document.getElementById('title').textContent = GAMES[game].title;
   document.title = GAMES[game].title;
   LB.init(game);
 
-  const MEDALS = ['🥇', '🥈', '🥉'];
+  const pic = (n, alt) => '<img src="../optimized/ui/' + n + '.webp" alt="' + alt + '">';
+  const MEDALS = stone ? [pic('medal-1', '1'), pic('medal-2', '2'), pic('medal-3', '3')] : ['🥇', '🥈', '🥉'];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const fmt = (n) => Number(n).toLocaleString('en-US');
   let myUid = null;
@@ -159,6 +213,13 @@
   }
   function monthRows(list) {
     if (!list.length) return '<p class="empty">No winners yet.</p>';
+    if (stone) {
+      return list.map((r) =>
+        '<div class="row' + (r.uid === myUid ? ' me' : '') + '"><span class="rank">' + (r.current ? pic('crown', 'Leading') : MEDALS[0]) +
+        '</span><span class="name"><small>' + esc(r.label.split(' ')[0]) + (r.current ? ' · leading so far' : '') + '</small>' + esc(r.name) +
+        '</span><span class="score">' + fmt(r.score) + '</span></div>'
+      ).join('');
+    }
     return list.map((r) =>
       '<div class="row' + (r.uid === myUid ? ' me' : '') + '"><span class="month">' + (r.current ? '👑 ' : '') +
       esc(r.label.split(' ')[0]) + '</span><span class="name">' + esc(r.name) + '</span><span class="score">' + fmt(r.score) + '</span></div>'
@@ -167,6 +228,7 @@
   function resetText(ms) {
     const mins = Math.floor(ms / 60000), h = Math.floor(mins / 60), d = Math.floor(h / 24);
     const left = d >= 1 ? d + 'd ' + (h % 24) + 'h' : h >= 1 ? h + 'h ' + (mins % 60) + 'm' : Math.max(1, mins) + 'm';
+    if (stone) return 'New week starts in <b>' + left + '</b>';
     return 'New week in <b>' + left + '</b> · resets Sunday midnight (Pacific)';
   }
 
@@ -178,9 +240,11 @@
       document.getElementById('lastWeek').innerHTML = rows(b.lastWeek, 'No scores last week.');
       document.getElementById('monthly').innerHTML = monthRows(b.monthly);
       document.getElementById('reset').innerHTML = resetText(b.resetsIn);
+      document.body.classList.remove('failed');
     } catch (e) {
       console.error(e);
-      document.getElementById('thisWeek').innerHTML = '<p class="empty">Couldn’t load the leaderboard.</p>';
+      document.getElementById('thisWeek').innerHTML = '<p class="empty">Couldn’t load the leaderboard.' + (stone ? '<br>Check your internet and try again in a minute.' : '') + '</p>';
+      document.body.classList.add('failed');
       document.getElementById('lastWeek').innerHTML = document.getElementById('monthly').innerHTML = '';
     }
   }

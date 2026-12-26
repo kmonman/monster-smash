@@ -13,14 +13,30 @@
 // quietly does nothing and the game plays exactly as before.
 (function () {
   'use strict';
-  if (typeof LB === 'undefined' || typeof firebase === 'undefined') return;
+  if (typeof LB === 'undefined') return;
+  // Before the firebase check: without a game name the pop-up would open the Potion board.
   try { LB.init('monster'); } catch (e) { console.warn('[leaderboard] init failed', e); return; }
+  if (typeof firebase === 'undefined') return;
 
   let picking = false;
+  // Loads the box's pictures first so it opens complete, but never waits long on a slow connection.
+  const artReady = () => Promise.race([
+    Promise.all(['word-name', 'word-board', 'slab-card', 'btn-skip', 'btn-keep'].map((n) => new Promise((done) => {
+      const img = new Image();
+      img.onload = img.onerror = done;
+      img.src = 'optimized/ui/' + n + '.webp';
+    }))),
+    new Promise((done) => setTimeout(done, 2500)),
+  ]);
+
   async function openPicker(title) {
     if (picking) return null;
     picking = true;
-    try { return await LB.showPicker({ title }); } finally { picking = false; }
+    try {
+      await artReady();
+      const art = /leaderboard/i.test(title) ? 'word-board' : 'word-name';
+      return await LB.showPicker({ title: '<img src="optimized/ui/' + art + '.webp" alt="' + title + '" draggable="false">' });
+    } finally { picking = false; }
   }
 
   // First visit: greet them with the picker while they're on the start screen.
